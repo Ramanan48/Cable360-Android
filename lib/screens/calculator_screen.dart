@@ -150,7 +150,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: DropdownButtonFormField<T>(
-        value: current,
+        initialValue: current,
         isExpanded: true,
         decoration: InputDecoration(
           labelText: title, border: const OutlineInputBorder(), isDense: true),
@@ -215,7 +215,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
         const SizedBox(height: 8),
         stat('Recommended phase cable',
           s == null ? 'NO SUITABLE SINGLE CABLE'
-            : '${fmt(s.size, 1)} mm² ${conductor == Conductor.copper ? "Cu" : "Al"}',
+            : '${fmt(s.size, 1)} mm² ${lastInput?.conductor == Conductor.copper ? "Cu" : "Al"}',
           color: s == null ? Colors.red : Colors.blue),
         Row(children: [
           Expanded(child: stat('Neutral conductor',
