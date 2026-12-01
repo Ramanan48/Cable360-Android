@@ -1,0 +1,2 @@
+package com.ramanan.cable360;
+public class EngineTest {public static void main(String[] args){Engine.Result r=Engine.calculate(75,415,100,.85,.95,.8,3,true,false,true,true,0);if(r.size!=70||r.pe!=35||r.neutral!=70||!r.pass)throw new AssertionError("Default case");System.out.println("Default sizing test passed");}}
