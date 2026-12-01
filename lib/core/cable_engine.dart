@@ -113,10 +113,10 @@ class CableEngine {
       final s = sizes[i];
       final r = (x.conductor == Conductor.copper
           ? copperResistanceFactor : aluminiumResistanceFactor) / s;
-      final capacity = copperAmpacity[i] *
-          (x.conductor == Conductor.copper ? 1 : aluminiumMultiplier) *
+      final double capacity = copperAmpacity[i] *
+          (x.conductor == Conductor.copper ? 1.0 : aluminiumMultiplier) *
           x.derating;
-      final drop = (x.phases == 3 ? math.sqrt(3) : 2) *
+      final double drop = (x.phases == 3 ? math.sqrt(3) : 2.0) *
           current * x.distanceM / 1000 *
           (r * x.powerFactor + reactanceOhmPerKm * sinPhi);
       final dropFraction = drop / x.voltage;
@@ -147,7 +147,7 @@ class CableEngine {
       final peFromPhase = s <= 16 ? s : s <= 35 ? 16 : s / 2;
       final mechanicalMin = x.conductor == Conductor.aluminium ? 16 :
           x.peProtection == PeProtection.protected ? 2.5 : 4;
-      peSize = standardAtLeast(math.max(peFromPhase, mechanicalMin));
+      peSize = standardAtLeast(math.max(peFromPhase, mechanicalMin).toDouble());
     }
     return CableResult(
       loadCurrentA: current, selected: selected, options: options,
